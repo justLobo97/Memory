@@ -1,45 +1,136 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400&family=Red+Rose:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400&family=Red+Rose:wght@700&display=swap"
+    rel="stylesheet">
 
-    <title>Memory Game</title>
+  <title>Memory Game</title>
 </head>
+
 <body>
 
-    <main class="home-screen">
+  <main class="home-screen">
 
-        <img class="background-controller"
-             src="/assets/images/controller-yellow.png"
-             alt="">
+    <img class="background-controller" src="/assets/images/controller-yellow.png" alt="">
 
-        <div class="home-content">
+    <div class="home-content">
 
-            <div class="home-heading">
-                <p>It’s play time.</p>
-                <h1>Ready to play?</h1>
-            </div>
+      <div class="home-heading">
+        <p>It’s play time.</p>
+        <h1>Ready to play?</h1>
+      </div>
 
-            <button id="play-button" class="play-button">
-                <img class="button-controller"
-                     src="/assets/images/controller-dark.png"
-                     alt="">
+      <button id="play-button" class="play-button">
+        <img class="button-controller" src="/assets/images/controller-dark.png" alt="">
 
-                <span>Play</span>
+        <span>Play</span>
 
-                <img class="button-arrow"
-                     src="/assets/images/arrow.png"
-                     alt="">
-            </button>
+        <img class="button-arrow" src="/assets/images/arrow.png" alt="">
+      </button>
+
+    </div>
+
+  </main>
+
+  <section class="settings-screen" id="settings-screen" hidden>
+
+    <div class="settings-container">
+
+      <h1 class="settings-title">Settings</h1>
+
+      <div class="settings-content">
+
+        <div class="settings-options">
+
+          <!-- Game themes -->
+          <fieldset class="settings-group">
+            <legend>Game themes</legend>
+
+            <label>
+              <input type="radio" name="theme" value="code">
+              <span>Code vibes theme</span>
+            </label>
+
+            <label>
+              <input type="radio" name="theme" value="food">
+              <span>Foods theme</span>
+            </label>
+          </fieldset>
+
+          <!-- Choose player -->
+          <fieldset class="settings-group">
+            <legend>Choose player</legend>
+
+            <label>
+              <input type="radio" name="player" value="blue">
+              <span>Blue</span>
+            </label>
+
+            <label>
+              <input type="radio" name="player" value="orange">
+              <span>Orange</span>
+            </label>
+          </fieldset>
+
+          <!-- Board size -->
+          <fieldset class="settings-group">
+            <legend>Board size</legend>
+
+            <label>
+              <input type="radio" name="board-size" value="16">
+              <span>16 cards</span>
+            </label>
+
+            <label>
+              <input type="radio" name="board-size" value="24">
+              <span>24 cards</span>
+            </label>
+
+            <label>
+              <input type="radio" name="board-size" value="36">
+              <span>36 cards</span>
+            </label>
+          </fieldset>
 
         </div>
 
-    </main>
+        <!-- Preview -->
+        <div class="settings-preview">
 
-    <script type="module" src="/src/main.ts"></script>
+          <div class="preview-image" id="preview-image">
+          </div>
+
+          <div class="settings-summary">
+
+            <span id="selected-theme">Game theme</span>
+
+            <span class="summary-divider"></span>
+
+            <span id="selected-player">Player</span>
+
+            <span class="summary-divider"></span>
+
+            <span id="selected-board">Board size</span>
+
+            <button id="start-button" disabled>
+              Start
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <script type="module" src="/src/main.ts"></script>
 </body>
+
 </html>
