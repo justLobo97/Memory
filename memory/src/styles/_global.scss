@@ -19,3 +19,62 @@ button {
 [hidden] {
     display: none !important;
 }
+
+.rotate-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: $background-color;
+    color: $primary-color;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 32px;
+    gap: 24px;
+
+    img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        animation: rotate-device 2.5s ease-in-out infinite;
+    }
+
+    h2 {
+        font-family: $font-primary;
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 18px;
+        color: $text-color;
+    }
+}
+
+@keyframes rotate-device {
+
+    0%,
+    15% {
+        transform: rotate(0deg);
+    }
+
+    60%,
+    85% {
+        transform: rotate(90deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@media (max-width: 1200px) and (orientation: portrait) {
+    .rotate-screen {
+        display: flex;
+    }
+
+    body {
+        overflow: hidden;
+    }
+}

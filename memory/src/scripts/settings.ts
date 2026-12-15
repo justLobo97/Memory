@@ -36,6 +36,7 @@ function updateSettings(input: HTMLInputElement): void {
     console.log(settings);
     updateSummary();
     updateStartButton();
+    updatePreview();
 }
 
 function updateSummary(): void {
@@ -70,4 +71,17 @@ function updateStartButton(): void {
             settings.boardSize
         );
     }
+}
+
+function updatePreview(): void {
+    const preview = document.querySelector<HTMLElement>(
+        '#preview-image'
+    );
+
+    if (!preview || !settings.theme) return;
+
+    preview.style.backgroundImage =
+        `url('/assets/images/preview-${settings.theme}.png')`;
+
+    preview.style.backgroundColor = 'transparent';
 }

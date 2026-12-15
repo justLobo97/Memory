@@ -13,6 +13,12 @@
 
 <body>
 
+  <div class="rotate-screen">
+    <img src="/assets/images/rotate-device.svg" alt="">
+    <h2>Please rotate your device</h2>
+    <p>For the best gaming experience.</p>
+  </div>
+
   <main class="home-screen">
 
     <img class="background-controller" src="/assets/images/controller-yellow.png" alt="">
@@ -48,7 +54,12 @@
 
           <!-- Game themes -->
           <fieldset class="settings-group">
-            <legend>Game themes</legend>
+            <legend>
+              <span class="legend-content">
+                <img src="./public/assets/images/themes-icon.png" alt="game-theme-icon">
+                Game themes
+              </span>
+            </legend>
 
             <label>
               <input type="radio" name="theme" value="code">
@@ -63,7 +74,12 @@
 
           <!-- Choose player -->
           <fieldset class="settings-group">
-            <legend>Choose player</legend>
+            <legend>
+              <span class="legend-content">
+                <img src="./public/assets/images/player-icon.png" alt="player-icon">
+                Choose Player
+              </span>
+            </legend>
 
             <label>
               <input type="radio" name="player" value="blue">
@@ -78,7 +94,12 @@
 
           <!-- Board size -->
           <fieldset class="settings-group">
-            <legend>Board size</legend>
+            <legend>
+              <span class="legend-content">
+                <img src="./public/assets/images/board-icon.png" alt="board-icon">
+                Board size
+              </span>
+            </legend>
 
             <label>
               <input type="radio" name="board-size" value="16">
@@ -117,6 +138,7 @@
             <span id="selected-board">Board size</span>
 
             <button id="start-button" disabled>
+              <img src="./public/assets/images/start-icon.png" alt="start-icon">
               Start
             </button>
 
@@ -127,6 +149,45 @@
       </div>
 
     </div>
+
+  </section>
+
+  <!-- Game screen -->
+
+  <section class="game-screen" id="game-screen" hidden>
+
+    <header class="game-header">
+
+      <!-- Scoreboard -->
+      <div class="game-scoreboard">
+
+        <div class="score-blue">
+          <span>Blue</span>
+          <span id="blue-score">0</span>
+        </div>
+
+        <div class="score-orange">
+          <span>Orange</span>
+          <span id="orange-score">0</span>
+        </div>
+
+      </div>
+
+      <!-- Current player -->
+      <div class="current-player">
+        <span>Current player:</span>
+        <span id="current-player">Blue</span>
+      </div>
+
+      <!-- Exit button -->
+      <button id="exit-button" class="exit-button">
+        Exit game
+      </button>
+
+    </header>
+
+    <!-- Game board -->
+    <div class="game-board" id="game-board"></div>
 
   </section>
 
