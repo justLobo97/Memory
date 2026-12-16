@@ -1,0 +1,350 @@
+@use 'variables' as *;
+
+// Game over screen
+.game-over-screen {
+    min-height: 100dvh;
+    background-color: $background-color;
+    color: $text-color;
+    font-family: $font-primary;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(32px, 7vh, 80px);
+    padding: 24px;
+}
+
+.game-over-title {
+    text-align: center;
+
+    img {
+        width: clamp(260px, 70vw, 1000px);
+        max-width: 100%;
+        height: auto;
+    }
+
+    span {
+        display: none;
+    }
+}
+
+.final-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    p {
+        font-size: clamp(20px, 3vw, 26px);
+        font-weight: 400;
+    }
+}
+
+.final-scoreboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background-color: #405650;
+    padding: 12px 24px;
+    border-radius: 8px;
+
+    > div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: clamp(20px, 3vw, 32px);
+        font-weight: 700;
+    }
+
+    img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+    }
+
+    .score-blue {
+        color: #29b6ef;
+    }
+
+    .score-orange {
+        color: #f58b36;
+    }
+}
+
+// Winner screen
+.winner-screen {
+    min-height: 100dvh;
+    background-color: $background-color;
+    color: $text-color;
+    font-family: $font-primary;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.winner-confetti {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    pointer-events: none;
+}
+
+.winner-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(24px, 4vh, 56px);
+}
+
+.winner-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+
+    p {
+        font-size: clamp(24px, 4vw, 40px);
+        font-weight: 400;
+    }
+
+    h2 {
+        font-size: clamp(30px, 5vw, 60px);
+        font-weight: 700;
+    }
+}
+
+.draw-title {
+    display: none;
+    width: clamp(180px, 35vw, 400px);
+    height: auto;
+}
+
+.winner-image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+        width: clamp(140px, 25vw, 280px);
+        max-height: 35dvh;
+        object-fit: contain;
+    }
+}
+
+#back-to-start {
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: $text-color;
+    background-color: #405650;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    transition: filter 0.2s ease;
+
+    &:hover {
+        filter: brightness(1.2);
+    }
+}
+
+// Winner variations
+.winner-screen[data-winner="blue"] {
+    #winner-name {
+        color: #29b6ef;
+    }
+}
+
+.winner-screen[data-winner="orange"] {
+    #winner-name {
+        color: #f58b36;
+    }
+}
+
+.winner-screen[data-winner="draw"] {
+    .winner-confetti {
+        display: none;
+    }
+
+    #winner-name {
+        display: none;
+    }
+
+    .draw-title {
+        display: block;
+    }
+}
+
+// Food theme - Game over
+.game-over-screen[data-theme="food"] {
+    background-color: #f58b36;
+    font-family: 'Klee One', cursive;
+
+    .game-over-title {
+        img {
+            display: none;
+        }
+
+        span {
+            display: block;
+            font-size: clamp(44px, 9vw, 130px);
+            font-weight: 600;
+        }
+    }
+
+    .final-score p {
+        font-size: clamp(24px, 4vw, 42px);
+        font-weight: 600;
+    }
+
+    .final-scoreboard {
+        background-color: $text-color;
+        border-radius: 4px;
+    }
+}
+
+// Food theme - Winner screen
+.winner-screen[data-theme="food"] {
+    background-color: #f5f5f5;
+    color: #b57940;
+    font-family: 'Klee One', cursive;
+
+    .winner-confetti {
+        display: none;
+    }
+
+    .winner-heading {
+        p {
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: clamp(32px, 6vw, 80px);
+            font-weight: 600;
+        }
+    }
+
+    #winner-name {
+        color: inherit;
+    }
+
+    .winner-image-wrapper {
+        background-color: #fce4cc;
+        padding: clamp(16px, 3vw, 32px);
+        border-radius: 4px;
+    }
+
+    #back-to-start {
+        background-color: #f58b36;
+        font-family: 'Delius Unicase', cursive;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    &[data-winner="draw"] {
+        .draw-title {
+            display: none;
+        }
+
+        #winner-name {
+            display: block;
+            color: #f58b36;
+            font-size: clamp(64px, 10vw, 128px);
+        }
+    }
+}
+
+// Mobile responsive
+@media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
+    .game-over-screen,
+    .winner-screen {
+        padding: 16px;
+    }
+
+    .winner-screen {
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    .winner-confetti {
+        width: 100%;
+    }
+
+    .winner-content {
+        width: 100%;
+        max-height: 100%;
+        gap: clamp(12px, 3dvh, 24px);
+    }
+
+    .winner-heading {
+        gap: 4px;
+
+        p {
+            font-size: clamp(20px, 3.5dvh, 32px);
+        }
+
+        h2 {
+            font-size: clamp(24px, 7vw, 40px);
+        }
+    }
+
+    .winner-image-wrapper {
+        img {
+            max-height: 28dvh;
+            width: auto;
+            max-width: 100%;
+        }
+    }
+
+    .final-scoreboard {
+        gap: 16px;
+        padding: 10px 16px;
+
+        img {
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    .winner-screen[data-theme="food"] {
+        .winner-heading h2 {
+            font-size: clamp(24px, 7vw, 40px);
+        }
+
+        .winner-image-wrapper {
+            padding: 16px;
+        }
+
+        &[data-winner="draw"] {
+            #winner-name {
+                font-size: clamp(48px, 14vw, 80px);
+            }
+        }
+    }
+}
+
+// Landscape confetti
+@media (max-height: 500px) and (orientation: landscape) {
+    .winner-confetti {
+        width: 85%;
+        height: auto;
+        max-height: none;
+        top: -15dvh;
+    }
+}
+
+// Reduced motion accessibility
+@media (prefers-reduced-motion: reduce) {
+    #back-to-start {
+        transition: none;
+    }
+}

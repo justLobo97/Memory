@@ -1,5 +1,8 @@
+// Base styles
 @use 'styles/variables';
 @use 'styles/global';
+
+// Screen styles
 @use 'styles/home';
 @use 'styles/settings';
 @use 'styles/game';

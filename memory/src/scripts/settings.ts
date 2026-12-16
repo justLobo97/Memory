@@ -1,11 +1,18 @@
 import type { GameSettings, Theme, Player, BoardSize } from './types';
 
+/**
+ * Stores the currently selected game settings.
+ */
 export const settings: GameSettings = {
-    theme: null,
+    theme: 'code',
     player: null,
     boardSize: null
 };
 
+/**
+ * Initializes the settings screen by registering
+ * change event listeners on the settings inputs.
+ */
 export function initSettings(): void {
     const inputs = document.querySelectorAll<HTMLInputElement>(
         '.settings-group input'
@@ -16,8 +23,17 @@ export function initSettings(): void {
             updateSettings(input);
         });
     });
+
+    updateSummary();
+    updateStartButton();
+    updatePreview();
 }
 
+/**
+ * Updates the selected setting and refreshes the settings screen.
+ *
+ * @param input - The input element whose value has changed.
+ */
 function updateSettings(input: HTMLInputElement): void {
     switch (input.name) {
         case 'theme':
@@ -33,12 +49,15 @@ function updateSettings(input: HTMLInputElement): void {
             break;
     }
 
-    console.log(settings);
     updateSummary();
     updateStartButton();
     updatePreview();
 }
 
+/**
+ * Updates the summary with the currently selected
+ * theme, starting player and board size.
+ */
 function updateSummary(): void {
     const themeText = document.querySelector('#selected-theme');
     const playerText = document.querySelector('#selected-player');
@@ -61,18 +80,28 @@ function updateSummary(): void {
     }
 }
 
+/**
+ * Enables the start button once all required
+ * game settings have been selected.
+ */
 function updateStartButton(): void {
-    const startButton = document.querySelector<HTMLButtonElement>('#start-button');
+    const startButton = document.querySelector<HTMLButtonElement>(
+        '#start-button'
+    );
 
-    if (startButton) {
-        startButton.disabled = !(
-            settings.theme &&
-            settings.player &&
-            settings.boardSize
-        );
-    }
+    if (!startButton) return;
+
+    const isComplete =
+        settings.theme !== null &&
+        settings.player !== null &&
+        settings.boardSize !== null;
+
+    startButton.disabled = !isComplete;
 }
 
+/**
+ * Updates the preview image based on the selected theme.
+ */
 function updatePreview(): void {
     const preview = document.querySelector<HTMLElement>(
         '#preview-image'

@@ -1,11 +1,13 @@
 @use 'variables' as *;
 
+// Global reset
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+// Base styles
 body {
     background-color: $background-color;
     color: $text-color;
@@ -14,12 +16,17 @@ body {
 
 button {
     cursor: pointer;
+
+    &:disabled {
+        cursor: not-allowed;
+    }
 }
 
 [hidden] {
     display: none !important;
 }
 
+// Device rotation notice
 .rotate-screen {
     display: none;
     position: fixed;
@@ -52,8 +59,8 @@ button {
     }
 }
 
+// Device rotation animation
 @keyframes rotate-device {
-
     0%,
     15% {
         transform: rotate(0deg);
@@ -69,6 +76,7 @@ button {
     }
 }
 
+// Portrait orientation
 @media (max-width: 1200px) and (orientation: portrait) {
     .rotate-screen {
         display: flex;
@@ -76,5 +84,12 @@ button {
 
     body {
         overflow: hidden;
+    }
+}
+
+// Reduced motion accessibility
+@media (prefers-reduced-motion: reduce) {
+    .rotate-screen img {
+        animation: none;
     }
 }

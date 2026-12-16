@@ -1,33 +1,6 @@
 @use 'variables' as *;
 
-
-// Variables
-
-$background-color: #2f3131;
-$primary-color: #f0ea6e;
-$text-color: #ffffff;
-
-$font-primary: 'Red Rose', sans-serif;
-$font-secondary: 'Almarai', sans-serif;
-
-
-// Global styles
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background-color: $background-color;
-    color: $text-color;
-    font-family: $font-secondary;
-}
-
-
 // Home screen
-
 .home-screen {
     position: relative;
     min-height: 100dvh;
@@ -63,9 +36,7 @@ body {
     }
 }
 
-
 // Play button
-
 .play-button {
     display: flex;
     align-items: center;
@@ -75,7 +46,6 @@ body {
     background-color: $primary-color;
     color: $background-color;
     border: none;
-    cursor: pointer;
     font-family: $font-primary;
     font-size: 40px;
     font-weight: 700;
@@ -98,9 +68,7 @@ body {
     }
 }
 
-
 // Background controller
-
 .background-controller {
     position: absolute;
     bottom: 0;
@@ -111,11 +79,8 @@ body {
     animation: floating 4s ease-in-out infinite;
 }
 
-
-// Animation
-
+// Floating animation
 @keyframes floating {
-
     0%,
     100% {
         transform: translateY(0);
@@ -126,9 +91,7 @@ body {
     }
 }
 
-
-// Responsive design
-
+// Tablet and smaller screens
 @media (max-width: 1100px) {
     .home-heading {
         p {
@@ -154,11 +117,10 @@ body {
     }
 }
 
-
+// Mobile screens
 @media (max-width: 767px) {
     .home-content {
         width: 100%;
-        padding: 24px;
         gap: 40px;
     }
 
@@ -188,5 +150,21 @@ body {
 
     .background-controller {
         width: 180px;
+    }
+}
+
+// Reduced motion accessibility
+@media (prefers-reduced-motion: reduce) {
+    .background-controller {
+        animation: none;
+    }
+
+    .play-button {
+        transition: none;
+
+        &:hover,
+        &:active {
+            transform: none;
+        }
     }
 }

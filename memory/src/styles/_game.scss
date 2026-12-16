@@ -1,0 +1,414 @@
+@use 'variables' as *;
+
+
+// Game screen
+
+.game-screen {
+    --game-background: #{$background-color};
+    --game-text: #{$text-color};
+    --game-accent: #50c9b5;
+    --game-panel: #405650;
+
+    min-height: 100dvh;
+    background-color: var(--game-background);
+    color: var(--game-text);
+    padding: clamp(12px, 3dvh, 32px) 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(12px, 4dvh, 40px);
+}
+
+
+// Header
+
+.game-header {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: clamp(12px, 1.7vw, 24px);
+
+    img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+}
+
+
+// Scoreboard
+
+.game-scoreboard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background-color: var(--game-panel);
+    width: fit-content;
+    font-weight: 700;
+}
+
+.score-blue,
+.score-orange,
+.exit-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.score-blue {
+    color: #29a8e0;
+}
+
+.score-orange {
+    color: #f58a32;
+}
+
+
+// Current player
+
+.current-player {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    font-size: clamp(12px, 1.8vw, 26px);
+}
+
+
+// Exit button
+
+.exit-button {
+    justify-self: end;
+    background-color: var(--game-panel);
+    color: var(--game-text);
+    border: 1px solid var(--game-accent);
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: clamp(12px, 1.7vw, 24px);
+    transition: transform 200ms ease;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+
+// Game board
+
+.game-board {
+    --columns: 4;
+    --rows: 4;
+    --card-gap: clamp(4px, 0.6dvh, 8px);
+
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: var(--card-gap);
+
+    width: min(100%,
+            calc(var(--columns) * 120px),
+            calc((100dvh - 160px) / var(--rows) * var(--columns)));
+
+    &[data-size="24"] {
+        --columns: 6;
+        --rows: 4;
+    }
+
+    &[data-size="36"] {
+        --columns: 6;
+        --rows: 6;
+    }
+}
+
+
+// Memory cards
+
+.memory-card {
+    width: 100%;
+    aspect-ratio: 1;
+    border: none;
+    padding: 0;
+    background: transparent;
+    perspective: 1000px;
+    user-select: none;
+    -webkit-user-select: none;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 400ms ease;
+    }
+
+    .card-front,
+    .card-back {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        backface-visibility: hidden;
+    }
+
+    .card-front {
+        transform: rotateY(180deg);
+    }
+
+    &.is-flipped .card-inner {
+        transform: rotateY(180deg);
+    }
+}
+
+
+// Exit popup
+
+.exit-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(480px, 90vw);
+    padding: 32px;
+    border: none;
+    background-color: $text-color;
+    color: $background-color;
+    text-align: center;
+    font-family: $font-primary;
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 32px;
+    }
+}
+
+.exit-popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+
+    button {
+        padding: 12px 20px;
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 700;
+        border: 1px solid var(--game-accent);
+        transition: transform 200ms ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+}
+
+#back-to-game {
+    background-color: var(--game-accent);
+    color: #ffffff;
+}
+
+#confirm-exit {
+    background-color: transparent;
+    color: var(--game-accent);
+}
+
+
+// Food theme
+
+.game-screen[data-theme="food"] {
+    --game-background: #fafafa;
+    --game-text: #a5642e;
+    --game-accent: #f58a32;
+    --game-panel: #efe5d6;
+
+    .game-header {
+        background-color: var(--game-panel);
+        border-radius: 8px;
+        font-family: 'Delius Unicase', cursive;
+        font-weight: 700;
+    }
+
+    .game-scoreboard,
+    .exit-button {
+        background-color: #ffffff;
+        border-radius: 6px;
+    }
+
+    .game-scoreboard {
+        font-size: clamp(14px, 2.1vw, 30px);
+    }
+
+    .current-player {
+        font-family: 'Klee One', cursive;
+        font-weight: 600;
+        font-size: clamp(14px, 2.2vw, 32px);
+    }
+
+    .player-name {
+        display: none;
+    }
+
+    .exit-button {
+        color: var(--game-accent);
+        font-size: clamp(12px, 1.2vw, 16px);
+    }
+
+    .game-scoreboard img,
+    .current-player img {
+        width: 1em;
+        height: 1em;
+        object-fit: contain;
+    }
+
+    .exit-button img {
+        width: 1.2em;
+        height: 1.2em;
+        object-fit: contain;
+    }
+
+    .exit-popup {
+        border-radius: 12px;
+        color: var(--game-text);
+        font-family: 'Klee One', cursive;
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        button {
+            font-family: 'Delius Unicase', cursive;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 6px;
+        }
+    }
+}
+
+
+// Mobile landscape
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .game-screen {
+        padding: 8px 16px;
+        gap: 8px;
+    }
+
+    .game-header {
+        padding: 6px 8px;
+        gap: 8px;
+
+        img {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    .game-header,
+    .current-player,
+    .exit-button {
+        font-size: 12px;
+    }
+
+    .game-scoreboard {
+        padding: 6px 8px;
+        gap: 8px;
+    }
+
+    .score-blue,
+    .score-orange,
+    .exit-button {
+        gap: 4px;
+    }
+
+    .exit-button {
+        padding: 6px 10px;
+    }
+
+    .game-board {
+        --card-gap: 4px;
+
+        width: min(100%,
+                calc((100dvh - 80px) / var(--rows) * var(--columns)));
+    }
+
+    .exit-popup {
+        max-width: 380px;
+        padding: 20px;
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            font-size: 14px;
+            padding: 10px 16px;
+        }
+    }
+
+    .game-screen[data-theme="food"] {
+
+        .game-scoreboard,
+        .current-player,
+        .exit-button {
+            font-size: 12px;
+        }
+
+        .exit-popup {
+            h2 {
+                font-size: 20px;
+            }
+
+            button {
+                font-size: 12px;
+            }
+        }
+    }
+}
+
+// Reduced motion accessibility
+@media (prefers-reduced-motion: reduce) {
+    .memory-card .card-inner {
+        transition: none;
+    }
+
+    .exit-button,
+    .exit-popup-buttons button {
+        transition: none;
+
+        &:hover,
+        &:active {
+            transform: none;
+        }
+    }
+}

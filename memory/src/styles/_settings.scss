@@ -1,8 +1,10 @@
+@use 'sass:color';
 @use 'variables' as *;
 
+// Settings screen
 .settings-screen {
     min-height: 100dvh;
-    background-color: #ffffff;
+    background-color: $text-color;
     color: $background-color;
     padding: 80px 64px;
     display: flex;
@@ -15,6 +17,7 @@
     max-width: 1440px;
 }
 
+// Settings heading
 .settings-title {
     font-family: $font-primary;
     font-size: 64px;
@@ -45,6 +48,7 @@
     }
 }
 
+// Settings layout
 .settings-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -58,6 +62,7 @@
     gap: 64px;
 }
 
+// Settings selection groups
 .settings-group {
     border: none;
     min-width: 0;
@@ -99,8 +104,7 @@
             background: url('/assets/images/selection-arrow.png') center / contain no-repeat;
             opacity: 0;
             transform: translateX(-8px);
-            transition: opacity 200ms ease,
-                transform 200ms ease;
+            transition: opacity 200ms ease, transform 200ms ease;
         }
 
         &:hover::after,
@@ -114,6 +118,7 @@
         }
     }
 
+    // Only display the hovered selection arrow
     &:has(label:hover) {
         label:not(:hover)::after {
             opacity: 0;
@@ -131,6 +136,7 @@
     }
 }
 
+// Theme preview
 .settings-preview {
     display: flex;
     flex-direction: column;
@@ -151,6 +157,7 @@
     overflow: hidden;
 }
 
+// Settings summary
 .settings-summary {
     display: flex;
     justify-content: center;
@@ -169,27 +176,20 @@
     transform: skew(-20deg);
 }
 
+// Start button
 #start-button {
-    background-color: $primary-color;
-    color: $background-color;
-    border: none;
-    padding: 16px 24px;
-    font-family: $font-primary;
-    font-size: 24px;
-    font-weight: 700;
-
-    &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    cursor: pointer;
-    transition: background-color 200ms ease,
-    transform 200ms ease;
+    padding: 16px 24px;
+    background-color: $primary-color;
+    color: $background-color;
+    border: none;
+    font-family: $font-primary;
+    font-size: 24px;
+    font-weight: 700;
+    transition: background-color 200ms ease, transform 200ms ease;
 
     img {
         width: 24px;
@@ -197,17 +197,18 @@
         object-fit: contain;
     }
 
+    &:disabled {
+        opacity: 0.5;
+    }
+
     &:not(:disabled):hover {
-        background-color: darken($primary-color, 10%);
+        background-color: color.adjust($primary-color, $lightness: -10%);
         transform: scale(1.05);
     }
 }
 
-// Tablet & small desktop
-
-@media (max-width: 1500px),
-(max-height: 1000px) {
-
+// Tablet and small desktop
+@media (max-width: 1500px), (max-height: 1000px) {
     .settings-screen {
         padding: 32px 48px;
     }
@@ -228,7 +229,6 @@
     }
 
     .settings-group {
-
         legend {
             font-size: clamp(20px, 3dvh, 28px);
             margin-bottom: 12px;
@@ -284,14 +284,10 @@
     }
 }
 
-
 // Mobile landscape
-
 @media (max-height: 500px) and (orientation: landscape) {
-
     .settings-screen {
         padding: 12px 24px;
-        align-items: center;
     }
 
     .settings-title {
@@ -300,9 +296,7 @@
     }
 
     .settings-content {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 20px;
-        align-items: center;
     }
 
     .settings-options {
@@ -322,7 +316,6 @@
                 gap: 8px;
 
                 img {
-                    position: static;
                     width: 20px;
                     height: 20px;
                 }
@@ -351,14 +344,11 @@
     }
 
     .preview-image {
-        width: min(100%, 56dvh);
         max-width: 260px;
-        aspect-ratio: 1.12;
         border-radius: 12px;
     }
 
     .settings-summary {
-        width: 100%;
         padding: 8px;
         font-size: clamp(11px, 3.2dvh, 14px);
         gap: 6px;
@@ -378,6 +368,21 @@
         img {
             width: 18px;
             height: 18px;
+        }
+    }
+}
+
+// Reduced motion accessibility
+@media (prefers-reduced-motion: reduce) {
+    .settings-group label::after {
+        transition: none;
+    }
+
+    #start-button {
+        transition: none;
+
+        &:not(:disabled):hover {
+            transform: none;
         }
     }
 }

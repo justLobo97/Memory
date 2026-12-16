@@ -2,196 +2,318 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400&family=Red+Rose:wght@700&display=swap"
-    rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Almarai:wght@400&family=Delius+Unicase:wght@700&family=Klee+One:wght@600&family=Red+Rose:wght@400;700&display=swap"
+        rel="stylesheet">
 
-  <title>Memory Game</title>
+    <title>Memory Game</title>
 </head>
 
 <body>
 
-  <div class="rotate-screen">
-    <img src="/assets/images/rotate-device.svg" alt="">
-    <h2>Please rotate your device</h2>
-    <p>For the best gaming experience.</p>
-  </div>
-
-  <main class="home-screen">
-
-    <img class="background-controller" src="/assets/images/controller-yellow.png" alt="">
-
-    <div class="home-content">
-
-      <div class="home-heading">
-        <p>It’s play time.</p>
-        <h1>Ready to play?</h1>
-      </div>
-
-      <button id="play-button" class="play-button">
-        <img class="button-controller" src="/assets/images/controller-dark.png" alt="">
-
-        <span>Play</span>
-
-        <img class="button-arrow" src="/assets/images/arrow.png" alt="">
-      </button>
-
+    <!-- Device rotation notice -->
+    <div class="rotate-screen">
+        <img src="/assets/images/rotate-device.svg" alt="">
+        <h2>Please rotate your device</h2>
+        <p>For the best gaming experience.</p>
     </div>
 
-  </main>
+    <main>
 
-  <section class="settings-screen" id="settings-screen" hidden>
+        <!-- Home screen -->
+        <section class="home-screen" aria-labelledby="home-title">
 
-    <div class="settings-container">
+            <img class="background-controller"
+                src="/assets/images/controller-yellow.png"
+                alt="">
 
-      <h1 class="settings-title">Settings</h1>
+            <div class="home-content">
 
-      <div class="settings-content">
+                <div class="home-heading">
+                    <p>It’s play time.</p>
+                    <h1 id="home-title">Ready to play?</h1>
+                </div>
 
-        <div class="settings-options">
+                <button type="button" id="play-button" class="play-button">
+                    <img class="button-controller"
+                        src="/assets/images/controller-dark.png"
+                        alt="">
 
-          <!-- Game themes -->
-          <fieldset class="settings-group">
-            <legend>
-              <span class="legend-content">
-                <img src="./public/assets/images/themes-icon.png" alt="game-theme-icon">
-                Game themes
-              </span>
-            </legend>
+                    <span>Play</span>
 
-            <label>
-              <input type="radio" name="theme" value="code">
-              <span>Code vibes theme</span>
-            </label>
+                    <img class="button-arrow"
+                        src="/assets/images/arrow.png"
+                        alt="">
+                </button>
 
-            <label>
-              <input type="radio" name="theme" value="food">
-              <span>Foods theme</span>
-            </label>
-          </fieldset>
+            </div>
 
-          <!-- Choose player -->
-          <fieldset class="settings-group">
-            <legend>
-              <span class="legend-content">
-                <img src="./public/assets/images/player-icon.png" alt="player-icon">
-                Choose Player
-              </span>
-            </legend>
+        </section>
 
-            <label>
-              <input type="radio" name="player" value="blue">
-              <span>Blue</span>
-            </label>
 
-            <label>
-              <input type="radio" name="player" value="orange">
-              <span>Orange</span>
-            </label>
-          </fieldset>
+        <!-- Settings screen -->
+        <section class="settings-screen"
+            id="settings-screen"
+            aria-labelledby="settings-title"
+            hidden>
 
-          <!-- Board size -->
-          <fieldset class="settings-group">
-            <legend>
-              <span class="legend-content">
-                <img src="./public/assets/images/board-icon.png" alt="board-icon">
-                Board size
-              </span>
-            </legend>
+            <div class="settings-container">
 
-            <label>
-              <input type="radio" name="board-size" value="16">
-              <span>16 cards</span>
-            </label>
+                <h1 class="settings-title" id="settings-title">Settings</h1>
 
-            <label>
-              <input type="radio" name="board-size" value="24">
-              <span>24 cards</span>
-            </label>
+                <div class="settings-content">
 
-            <label>
-              <input type="radio" name="board-size" value="36">
-              <span>36 cards</span>
-            </label>
-          </fieldset>
+                    <div class="settings-options">
 
-        </div>
+                        <!-- Game themes -->
+                        <fieldset class="settings-group">
+                            <legend>
+                                <span class="legend-content">
+                                    <img src="/assets/images/themes-icon.png" alt="">
+                                    Game themes
+                                </span>
+                            </legend>
 
-        <!-- Preview -->
-        <div class="settings-preview">
+                            <label>
+                                <input type="radio" name="theme" value="code" checked>
+                                <span>Code vibes theme</span>
+                            </label>
 
-          <div class="preview-image" id="preview-image">
-          </div>
+                            <label>
+                                <input type="radio" name="theme" value="food">
+                                <span>Foods theme</span>
+                            </label>
+                        </fieldset>
 
-          <div class="settings-summary">
+                        <!-- Choose player -->
+                        <fieldset class="settings-group">
+                            <legend>
+                                <span class="legend-content">
+                                    <img src="/assets/images/player-icon.png" alt="">
+                                    Choose Player
+                                </span>
+                            </legend>
 
-            <span id="selected-theme">Game theme</span>
+                            <label>
+                                <input type="radio" name="player" value="blue">
+                                <span>Blue</span>
+                            </label>
 
-            <span class="summary-divider"></span>
+                            <label>
+                                <input type="radio" name="player" value="orange">
+                                <span>Orange</span>
+                            </label>
+                        </fieldset>
 
-            <span id="selected-player">Player</span>
+                        <!-- Board size -->
+                        <fieldset class="settings-group">
+                            <legend>
+                                <span class="legend-content">
+                                    <img src="/assets/images/board-icon.png" alt="">
+                                    Board size
+                                </span>
+                            </legend>
 
-            <span class="summary-divider"></span>
+                            <label>
+                                <input type="radio" name="board-size" value="16">
+                                <span>16 cards</span>
+                            </label>
 
-            <span id="selected-board">Board size</span>
+                            <label>
+                                <input type="radio" name="board-size" value="24">
+                                <span>24 cards</span>
+                            </label>
 
-            <button id="start-button" disabled>
-              <img src="./public/assets/images/start-icon.png" alt="start-icon">
-              Start
-            </button>
+                            <label>
+                                <input type="radio" name="board-size" value="36">
+                                <span>36 cards</span>
+                            </label>
+                        </fieldset>
 
-          </div>
+                    </div>
 
-        </div>
+                    <!-- Theme preview and settings summary -->
+                    <div class="settings-preview">
 
-      </div>
+                        <div class="preview-image" id="preview-image"></div>
 
-    </div>
+                        <div class="settings-summary">
 
-  </section>
+                            <span id="selected-theme">Game theme</span>
 
-  <!-- Game screen -->
+                            <span class="summary-divider" aria-hidden="true"></span>
 
-  <section class="game-screen" id="game-screen" hidden>
+                            <span id="selected-player">Player</span>
 
-    <header class="game-header">
+                            <span class="summary-divider" aria-hidden="true"></span>
 
-      <!-- Scoreboard -->
-      <div class="game-scoreboard">
+                            <span id="selected-board">Board size</span>
 
-        <div class="score-blue">
-          <span>Blue</span>
-          <span id="blue-score">0</span>
-        </div>
+                            <button type="button" id="start-button" disabled>
+                                <img src="/assets/images/start-icon.png" alt="">
+                                Start
+                            </button>
 
-        <div class="score-orange">
-          <span>Orange</span>
-          <span id="orange-score">0</span>
-        </div>
+                        </div>
 
-      </div>
+                    </div>
 
-      <!-- Current player -->
-      <div class="current-player">
-        <span>Current player:</span>
-        <span id="current-player">Blue</span>
-      </div>
+                </div>
 
-      <!-- Exit button -->
-      <button id="exit-button" class="exit-button">
-        Exit game
-      </button>
+            </div>
 
-    </header>
+        </section>
 
-    <!-- Game board -->
-    <div class="game-board" id="game-board"></div>
 
-  </section>
+        <!-- Game screen -->
+        <section class="game-screen"
+            id="game-screen"
+            aria-label="Memory game"
+            hidden>
 
-  <script type="module" src="/src/main.ts"></script>
+            <header class="game-header">
+
+                <div class="game-scoreboard"
+                    role="group"
+                    aria-label="Scoreboard"
+                    aria-live="polite">
+
+                    <div class="score-blue" role="group" aria-label="Blue player">
+                        <img id="blue-player-icon" alt="">
+                        <span class="player-name" aria-hidden="true">Blue</span>
+                        <span id="blue-score">0</span>
+                    </div>
+
+                    <div class="score-orange" role="group" aria-label="Orange player">
+                        <img id="orange-player-icon" alt="">
+                        <span class="player-name" aria-hidden="true">Orange</span>
+                        <span id="orange-score">0</span>
+                    </div>
+
+                </div>
+
+                <div class="current-player" aria-live="polite">
+                    <span>Current player:</span>
+                    <img id="current-player" alt="Current player">
+                </div>
+
+                <button type="button" id="exit-button" class="exit-button">
+                    <img id="exit-icon" alt="">
+                    <span>Exit game</span>
+                </button>
+
+            </header>
+
+            <!-- Memory cards -->
+            <div class="game-board"
+                id="game-board"
+                role="group"
+                aria-label="Memory cards">
+            </div>
+
+            <!-- Exit confirmation dialog -->
+            <dialog class="exit-popup"
+                id="exit-popup"
+                aria-labelledby="exit-popup-title">
+
+                <h2 id="exit-popup-title">
+                    Are you sure you want to quit the game?
+                </h2>
+
+                <div class="exit-popup-buttons">
+
+                    <button type="button" id="back-to-game">
+                        Back to game
+                    </button>
+
+                    <button type="button" id="confirm-exit">
+                        Exit game
+                    </button>
+
+                </div>
+
+            </dialog>
+
+        </section>
+
+
+        <!-- Game over screen -->
+        <section class="game-over-screen"
+            id="game-over-screen"
+            aria-labelledby="game-over-title"
+            hidden>
+
+            <h1 class="game-over-title" id="game-over-title">
+                <img src="/assets/images/code-theme/game-over.png" alt="Game over">
+                <span>GAME OVER</span>
+            </h1>
+
+            <div class="final-score">
+
+                <p>Final score</p>
+
+                <div class="final-scoreboard">
+
+                    <div class="score-blue">
+                        <img id="final-blue-icon" alt="Blue">
+                        <span id="final-blue-score">0</span>
+                    </div>
+
+                    <div class="score-orange">
+                        <img id="final-orange-icon" alt="Orange">
+                        <span id="final-orange-score">0</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Winner screen -->
+        <section class="winner-screen"
+            id="winner-screen"
+            aria-label="Game result"
+            hidden>
+
+            <img class="winner-confetti"
+                src="/assets/images/code-theme/confetti.png"
+                alt="">
+
+            <div class="winner-content">
+
+                <div class="winner-heading" aria-live="polite">
+
+                    <p id="winner-label">The winner is</p>
+
+                    <h2 id="winner-name"></h2>
+
+                    <img class="draw-title"
+                        src="/assets/images/code-theme/draw-font.png"
+                        alt="Draw">
+
+                </div>
+
+                <div class="winner-image-wrapper">
+                    <img id="winner-image" alt="">
+                </div>
+
+                <button type="button" id="back-to-start">
+                    Back to start
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+
 </body>
 
 </html>
