@@ -29,7 +29,7 @@ let scores = {
  * @returns The theme-specific image directory.
  */
 function getIconPath(): string {
-    return `/assets/images/${settings.theme ?? 'code'}-theme`;
+    return `./assets/images/${settings.theme ?? 'code'}-theme`;
 }
 
 

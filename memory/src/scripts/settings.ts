@@ -110,7 +110,7 @@ function updatePreview(): void {
     if (!preview || !settings.theme) return;
 
     preview.style.backgroundImage =
-        `url('/assets/images/preview-${settings.theme}.png')`;
+        `url('./assets/images/preview-${settings.theme}.png')`;
 
     preview.style.backgroundColor = 'transparent';
 }

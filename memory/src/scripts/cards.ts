@@ -39,7 +39,7 @@ export function createCards(
             cards.push({
                 id: cards.length,
                 pairId,
-                image: `/assets/images/${theme}-theme/card${pairId}.png`,
+                image: `./assets/images/${theme}-theme/card${pairId}.png`,
                 isFlipped: false,
                 isMatched: false
             });
