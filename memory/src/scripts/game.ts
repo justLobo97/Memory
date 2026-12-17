@@ -22,7 +22,6 @@ let scores = {
     orange: 0
 };
 
-
 /**
  * Returns the image directory of the selected theme.
  *
@@ -32,46 +31,43 @@ function getIconPath(): string {
     return `./assets/images/${settings.theme ?? 'code'}-theme`;
 }
 
-
 /**
  * Starts a new memory game using the selected settings.
- *
- * @remarks
- * The game can only start when all required settings
- * and DOM elements are available.
  */
 export function startGame(): void {
-    const settingsScreen = document.querySelector<HTMLElement>(
-        '#settings-screen'
-    );
-
-    const gameScreen = document.querySelector<HTMLElement>(
-        '#game-screen'
-    );
-
-    const gameBoard = document.querySelector<HTMLElement>(
-        '#game-board'
-    );
-
+    const settingsScreen = document.querySelector<HTMLElement>('#settings-screen');
+    const gameScreen = document.querySelector<HTMLElement>('#game-screen');
+    const gameBoard = document.querySelector<HTMLElement>('#game-board');
     if (!settingsScreen || !gameScreen || !gameBoard) return;
     if (!settings.theme || !settings.player || !settings.boardSize) return;
-
     settingsScreen.hidden = true;
     gameScreen.hidden = false;
-
     gameScreen.dataset.theme = settings.theme;
     gameBoard.dataset.size = String(settings.boardSize);
+    initializeGameState();
+    updateGameView(gameBoard);
+}
 
+/**
+ * Initializes the game state and creates the memory cards.
+ */
+function initializeGameState(): void {
+    if (!settings.theme || !settings.player || !settings.boardSize) return;
     resetGameState(settings.player);
-
     cards = createCards(settings.theme, settings.boardSize);
+}
 
+/**
+ * Updates the game interface and renders the memory cards.
+ *
+ * @param gameBoard - The element containing the memory cards.
+ */
+function updateGameView(gameBoard: HTMLElement): void {
     updateGameIcons();
     updateScore();
     updateCurrentPlayer();
     renderCards(gameBoard);
 }
-
 
 /**
  * Resets the game state for a new round.
@@ -91,38 +87,24 @@ function resetGameState(startingPlayer: Player): void {
     };
 }
 
-
 /**
  * Updates the game header icons according to the selected theme.
  */
 function updateGameIcons(): void {
-    const iconPath = getIconPath();
-
-    const blueIcon = document.querySelector<HTMLImageElement>(
-        '#blue-player-icon'
-    );
-
-    const orangeIcon = document.querySelector<HTMLImageElement>(
-        '#orange-player-icon'
-    );
-
-    const exitIcon = document.querySelector<HTMLImageElement>(
-        '#exit-icon'
-    );
-
-    if (blueIcon) {
-        blueIcon.src = `${iconPath}/player-blue.png`;
-    }
-
-    if (orangeIcon) {
-        orangeIcon.src = `${iconPath}/player-orange.png`;
-    }
-
-    if (exitIcon) {
-        exitIcon.src = `${iconPath}/exit.png`;
-    }
+    setIcon('#blue-player-icon', 'player-blue.png');
+    setIcon('#orange-player-icon', 'player-orange.png');
+    setIcon('#exit-icon', 'exit.png');
 }
 
+/**
+ * Updates a theme-specific image.
+ * @param selector - The image selector.
+ * @param fileName - The image file name.
+ */
+function setIcon(selector: string, fileName: string): void {
+    const icon = document.querySelector<HTMLImageElement>(selector);
+    if (icon) icon.src = `${getIconPath()}/${fileName}`;
+}
 
 /**
  * Renders all memory cards on the game board.
@@ -138,7 +120,6 @@ function renderCards(gameBoard: HTMLElement): void {
     });
 }
 
-
 /**
  * Creates an interactive button for a memory card.
  *
@@ -147,33 +128,32 @@ function renderCards(gameBoard: HTMLElement): void {
  */
 function createCardButton(card: Card): HTMLButtonElement {
     const button = document.createElement('button');
-    const iconPath = getIconPath();
-
     button.type = 'button';
     button.classList.add('memory-card');
     button.dataset.id = String(card.id);
-
-    button.innerHTML = `
-        <div class="card-inner">
-            <img class="card-back"
-                src="${iconPath}/${settings.theme}-back.png"
-                alt="Memory card"
-                draggable="false">
-
-            <img class="card-front"
-                src="${card.image}"
-                alt="Card motif"
-                draggable="false">
-        </div>
-    `;
-
-    button.addEventListener('click', () => {
-        flipCard(card, button);
-    });
-
+    button.innerHTML = getCardMarkup(card);
+    button.addEventListener('click', () => flipCard(card, button));
     return button;
 }
 
+/**
+ * Creates the markup for both sides of a memory card.
+ * @param card - The memory card to render.
+ * @returns The card markup.
+ */
+function getCardMarkup(card: Card): string {
+    const iconPath = getIconPath();
+    return `
+        <div class="card-inner">
+            <img class="card-back"
+                src="${iconPath}/${settings.theme}-back.png"
+                alt="Memory card" draggable="false">
+            <img class="card-front"
+                src="${card.image}"
+                alt="Card motif" draggable="false">
+        </div>
+    `;
+}
 
 /**
  * Reveals a card and checks for a pair when two cards are face up.
@@ -194,7 +174,6 @@ function flipCard(card: Card, button: HTMLButtonElement): void {
     }
 }
 
-
 /**
  * Compares the two revealed cards and handles the result.
  */
@@ -211,7 +190,6 @@ function checkMatch(): void {
         handleMismatch();
     }
 }
-
 
 /**
  * Marks a matching pair and awards a point to the active player.
@@ -233,32 +211,34 @@ function handleMatch(firstCard: Card, secondCard: Card): void {
     isBoardLocked = false;
 }
 
-
 /**
  * Hides a non-matching pair after a short delay
  * and switches to the other player.
  */
 function handleMismatch(): void {
-    flipTimeout = setTimeout(() => {
-        flippedCards.forEach(card => {
-            card.isFlipped = false;
-
-            const button = document.querySelector(
-                `.memory-card[data-id="${card.id}"]`
-            );
-
-            button?.classList.remove('is-flipped');
-        });
-
-        flippedCards = [];
-        flipTimeout = undefined;
-
-        switchPlayer();
-
-        isBoardLocked = false;
-    }, MISMATCH_DELAY);
+    flipTimeout = setTimeout(resolveMismatch, MISMATCH_DELAY);
 }
 
+/**
+ * Resets the revealed cards and unlocks the board after a mismatch.
+ */
+function resolveMismatch(): void {
+    flippedCards.forEach(hideCard);
+    flippedCards = [];
+    flipTimeout = undefined;
+    switchPlayer();
+    isBoardLocked = false;
+}
+
+/**
+ * Turns a revealed card face down.
+ * @param card - The card to hide.
+ */
+function hideCard(card: Card): void {
+    card.isFlipped = false;
+    const button = document.querySelector(`.memory-card[data-id="${card.id}"]`);
+    button?.classList.remove('is-flipped');
+}
 
 /**
  * Switches the active player and updates the player indicator.
@@ -271,23 +251,23 @@ function switchPlayer(): void {
     updateCurrentPlayer();
 }
 
-
 /**
  * Updates the displayed scores of both players.
  */
 function updateScore(): void {
-    const blueScore = document.querySelector('#blue-score');
-    const orangeScore = document.querySelector('#orange-score');
-
-    if (blueScore) {
-        blueScore.textContent = String(scores.blue);
-    }
-
-    if (orangeScore) {
-        orangeScore.textContent = String(scores.orange);
-    }
+    setScore('#blue-score', scores.blue);
+    setScore('#orange-score', scores.orange);
 }
 
+/**
+ * Updates the displayed score of a scoreboard element.
+ * @param selector - The score element selector.
+ * @param score - The score to display.
+ */
+function setScore(selector: string, score: number): void {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = String(score);
+}
 
 /**
  * Updates the icon and alternative text of the active player.
@@ -306,7 +286,6 @@ function updateCurrentPlayer(): void {
         ? 'Blue'
         : 'Orange';
 }
-
 
 /**
  * Checks whether all memory cards have been matched.
@@ -328,7 +307,6 @@ function checkGameOver(): boolean {
     return true;
 }
 
-
 /**
  * Determines the winner based on the final scores.
  *
@@ -346,7 +324,6 @@ function determineWinner(): Winner {
     return 'draw';
 }
 
-
 /**
  * Displays the final scores and opens the winner screen
  * after a short delay.
@@ -354,167 +331,122 @@ function determineWinner(): Winner {
  * @param winner - The outcome of the completed game.
  */
 function showGameOver(winner: Winner): void {
-    const gameScreen = document.querySelector<HTMLElement>(
-        '#game-screen'
-    );
-
-    const gameOverScreen = document.querySelector<HTMLElement>(
-        '#game-over-screen'
-    );
-
+    const gameScreen = document.querySelector<HTMLElement>('#game-screen');
+    const gameOverScreen = document.querySelector<HTMLElement>('#game-over-screen');
     if (!gameScreen || !gameOverScreen) return;
-
-    const exitPopup = document.querySelector<HTMLDialogElement>(
-        '#exit-popup'
-    );
-
-    if (exitPopup?.open) {
-        exitPopup.close();
-    }
-
+    closeExitPopup();
     gameOverScreen.dataset.theme = settings.theme ?? 'code';
-
     updateFinalScore();
-
     gameScreen.hidden = true;
     gameOverScreen.hidden = false;
+    scheduleWinnerScreen(gameOverScreen, winner);
+}
 
+/**
+ * Closes the exit dialog if it is open.
+ */
+function closeExitPopup(): void {
+    const popup = document.querySelector<HTMLDialogElement>('#exit-popup');
+    if (popup?.open) popup.close();
+}
+
+/**
+ * Opens the winner screen after displaying the final scores.
+ * @param screen - The final scoreboard screen.
+ * @param winner - The outcome of the game.
+ */
+function scheduleWinnerScreen(screen: HTMLElement, winner: Winner): void {
     setTimeout(() => {
-        gameOverScreen.hidden = true;
+        screen.hidden = true;
         showWinner(winner);
     }, WINNER_SCREEN_DELAY);
 }
-
 
 /**
  * Updates the final scoreboard with the scores
  * and theme-specific player icons.
  */
 function updateFinalScore(): void {
-    const iconPath = getIconPath();
-
-    const blueScore = document.querySelector('#final-blue-score');
-    const orangeScore = document.querySelector('#final-orange-score');
-
-    const blueIcon = document.querySelector<HTMLImageElement>(
-        '#final-blue-icon'
-    );
-
-    const orangeIcon = document.querySelector<HTMLImageElement>(
-        '#final-orange-icon'
-    );
-
-    if (blueScore) {
-        blueScore.textContent = String(scores.blue);
-    }
-
-    if (orangeScore) {
-        orangeScore.textContent = String(scores.orange);
-    }
-
-    if (blueIcon) {
-        blueIcon.src = `${iconPath}/player-blue.png`;
-    }
-
-    if (orangeIcon) {
-        orangeIcon.src = `${iconPath}/player-orange.png`;
-    }
+    setScore('#final-blue-score', scores.blue);
+    setScore('#final-orange-score', scores.orange);
+    setIcon('#final-blue-icon', 'player-blue.png');
+    setIcon('#final-orange-icon', 'player-orange.png');
 }
 
-
 /**
- * Displays the winning player or draw using
- * the selected theme.
+ * Displays the winner screen for the completed game.
  *
  * @param winner - The outcome of the completed game.
  */
 function showWinner(winner: Winner): void {
-    const winnerScreen = document.querySelector<HTMLElement>(
-        '#winner-screen'
-    );
-
-    const winnerLabel = document.querySelector('#winner-label');
-    const winnerName = document.querySelector('#winner-name');
-
-    const winnerImage = document.querySelector<HTMLImageElement>(
-        '#winner-image'
-    );
-
-    const backButton = document.querySelector<HTMLButtonElement>(
-        '#back-to-start'
-    );
-
-    if (!winnerScreen || !winnerLabel || !winnerName ||
-        !winnerImage || !backButton) return;
-
-    const isFoodTheme = settings.theme === 'food';
-    const iconPath = getIconPath();
-
-    winnerScreen.dataset.theme = settings.theme ?? 'code';
-    winnerScreen.dataset.winner = winner;
-
-    if (winner === 'draw') {
-        winnerLabel.textContent = "It's a";
-        winnerName.textContent = 'DRAW';
-        winnerImage.src = `${iconPath}/draw.png`;
-        winnerImage.alt = 'Draw';
-    } else {
-        winnerLabel.textContent = 'The winner is';
-
-        const playerName = winner === 'blue'
-            ? 'Blue Player'
-            : 'Orange Player';
-
-        winnerName.textContent = isFoodTheme
-            ? playerName
-            : playerName.toUpperCase();
-
-        winnerImage.src = `${iconPath}/winner-${winner}.png`;
-        winnerImage.alt = playerName;
-    }
-
-    backButton.textContent = isFoodTheme
-        ? 'Home'
-        : 'Back to start';
-
-    winnerScreen.hidden = false;
+    const screen = document.querySelector<HTMLElement>('#winner-screen');
+    const label = document.querySelector('#winner-label');
+    const name = document.querySelector('#winner-name');
+    const image = document.querySelector<HTMLImageElement>('#winner-image');
+    const button = document.querySelector<HTMLButtonElement>('#back-to-start');
+    if (!screen || !label || !name || !image || !button) return;
+    screen.dataset.theme = settings.theme ?? 'code';
+    screen.dataset.winner = winner;
+    updateWinnerText(winner, label, name);
+    updateWinnerImage(winner, image);
+    button.textContent = settings.theme === 'food' ? 'Home' : 'Back to start';
+    screen.hidden = false;
 }
 
+/**
+ * Updates the winner label and player name.
+ *
+ * @param winner - The outcome of the game.
+ * @param label - The winner label element.
+ * @param name - The winner name element.
+ */
+function updateWinnerText(winner: Winner, label: Element, name: Element): void {
+    const isDraw = winner === 'draw';
+    const playerName = getWinnerName(winner);
+    label.textContent = isDraw ? "It's a" : 'The winner is';
+    name.textContent = settings.theme === 'food'
+        ? playerName
+        : playerName.toUpperCase();
+}
+
+/**
+ * Updates the winner image and its alternative text.
+ *
+ * @param winner - The outcome of the game.
+ * @param image - The winner image element.
+ */
+function updateWinnerImage(winner: Winner, image: HTMLImageElement): void {
+    const fileName = winner === 'draw' ? 'draw' : `winner-${winner}`;
+    image.src = `${getIconPath()}/${fileName}.png`;
+    image.alt = winner === 'draw' ? 'Draw' : getWinnerName(winner);
+}
+
+/**
+ * Returns the display name of the winning player.
+ *
+ * @param winner - The outcome of the game.
+ * @returns The winner display name.
+ */
+function getWinnerName(winner: Winner): string {
+    if (winner === 'draw') return 'DRAW';
+    return winner === 'blue' ? 'Blue Player' : 'Orange Player';
+}
 
 /**
  * Initializes the exit dialog and its button event listeners.
  */
 export function initExitPopup(): void {
-    const exitButton = document.querySelector<HTMLButtonElement>(
-        '#exit-button'
-    );
-
-    const exitPopup = document.querySelector<HTMLDialogElement>(
-        '#exit-popup'
-    );
-
-    const backButton = document.querySelector<HTMLButtonElement>(
-        '#back-to-game'
-    );
-
-    const confirmButton = document.querySelector<HTMLButtonElement>(
-        '#confirm-exit'
-    );
-
-    exitButton?.addEventListener('click', () => {
-        exitPopup?.showModal();
-    });
-
-    backButton?.addEventListener('click', () => {
-        exitPopup?.close();
-    });
-
+    const exitButton = document.querySelector<HTMLButtonElement>('#exit-button');
+    const popup = document.querySelector<HTMLDialogElement>('#exit-popup');
+    const backButton = document.querySelector<HTMLButtonElement>('#back-to-game');
+    const confirmButton = document.querySelector<HTMLButtonElement>('#confirm-exit');
+    exitButton?.addEventListener('click', () => popup?.showModal());
+    backButton?.addEventListener('click', () => popup?.close());
     confirmButton?.addEventListener('click', () => {
-        exitPopup?.close();
+        popup?.close();
         exitGame();
     });
 }
-
 
 /**
  * Cancels the active card or game-end timeout.
@@ -526,51 +458,31 @@ function clearFlipTimeout(): void {
     flipTimeout = undefined;
 }
 
-
 /**
  * Ends the current game and returns to the settings screen.
  */
 function exitGame(): void {
-    const gameScreen = document.querySelector<HTMLElement>(
-        '#game-screen'
-    );
-
-    const settingsScreen = document.querySelector<HTMLElement>(
-        '#settings-screen'
-    );
-
+    const gameScreen = document.querySelector<HTMLElement>('#game-screen');
+    const settingsScreen = document.querySelector<HTMLElement>('#settings-screen');
     clearFlipTimeout();
-
     flippedCards = [];
     isBoardLocked = false;
-
     if (gameScreen && settingsScreen) {
         gameScreen.hidden = true;
         settingsScreen.hidden = false;
     }
 }
 
-
 /**
  * Initializes the navigation from the winner screen
  * back to the settings screen.
  */
 export function initGameOver(): void {
-    const backButton = document.querySelector<HTMLButtonElement>(
-        '#back-to-start'
-    );
-
-    const winnerScreen = document.querySelector<HTMLElement>(
-        '#winner-screen'
-    );
-
-    const settingsScreen = document.querySelector<HTMLElement>(
-        '#settings-screen'
-    );
-
+    const backButton = document.querySelector<HTMLButtonElement>('#back-to-start');
+    const winnerScreen = document.querySelector<HTMLElement>('#winner-screen');
+    const settingsScreen = document.querySelector<HTMLElement>('#settings-screen');
     backButton?.addEventListener('click', () => {
         if (!winnerScreen || !settingsScreen) return;
-
         winnerScreen.hidden = true;
         settingsScreen.hidden = false;
     });

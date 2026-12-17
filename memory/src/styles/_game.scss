@@ -355,10 +355,31 @@
     }
 
     .game-board {
+        --columns: 6;
+        --rows: 3;
         --card-gap: 4px;
 
+        margin-block: auto;
+
         width: min(100%,
+                calc(var(--columns) * 120px),
                 calc((100dvh - 80px) / var(--rows) * var(--columns)));
+
+        &[data-size="16"] {
+            .memory-card:nth-child(13) {
+                grid-column-start: 2;
+            }
+        }
+
+        &[data-size="24"] {
+            --columns: 8;
+            --rows: 3;
+        }
+
+        &[data-size="36"] {
+            --columns: 9;
+            --rows: 4;
+        }
     }
 
     .exit-popup {

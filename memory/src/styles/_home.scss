@@ -51,22 +51,34 @@
     font-weight: 700;
     transition: transform 0.2s ease;
 
+    .button-controller {
+        width: 44px;
+        transition: transform 0.2s ease;
+    }
+
+    .button-arrow {
+        width: 35px;
+        content: url('/assets/images/arrow.png');
+        transition: transform 0.2s ease;
+    }
+
     &:hover {
-        transform: scale(1.05);
+        transform: scale(1.08);
+
+        .button-controller {
+            transform: rotate(-25deg) scale(1.2);
+        }
+
+        .button-arrow {
+            content: url('/assets/images/arrow-1.png');
+        }
     }
 
     &:active {
         transform: scale(0.95);
     }
-
-    .button-controller {
-        width: 44px;
-    }
-
-    .button-arrow {
-        width: 35px;
-    }
 }
+
 
 // Background controller
 .background-controller {
@@ -81,6 +93,7 @@
 
 // Floating animation
 @keyframes floating {
+
     0%,
     100% {
         transform: translateY(0);

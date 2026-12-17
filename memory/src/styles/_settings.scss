@@ -158,6 +158,7 @@
 }
 
 // Settings summary
+
 .settings-summary {
     display: flex;
     justify-content: center;
@@ -167,6 +168,13 @@
     padding: 20px;
     background-color: #f3f3f3;
     font-size: 20px;
+}
+
+.settings-summary>span:not(.summary-divider) {
+    width: 100px;
+    flex-shrink: 0;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .summary-divider {
@@ -208,7 +216,8 @@
 }
 
 // Tablet and small desktop
-@media (max-width: 1500px), (max-height: 1000px) {
+@media (max-width: 1500px),
+(max-height: 1000px) {
     .settings-screen {
         padding: 32px 48px;
     }
@@ -267,15 +276,15 @@
     }
 
     .settings-summary {
-        width: 100%;
-        font-size: 16px;
-        padding: 12px;
+        width: fit-content;
+        font-size: 20px;
+        padding: 12px 20px;
         gap: 12px;
     }
 
     .summary-divider {
-        width: 5px;
-        height: 28px;
+        width: 8px;
+        height: 48px;
     }
 
     #start-button {
@@ -349,14 +358,25 @@
     }
 
     .settings-summary {
+        width: min(100%, 56dvh);
+        max-width: 260px;
+        box-sizing: border-box;
         padding: 8px;
         font-size: clamp(11px, 3.2dvh, 14px);
-        gap: 6px;
+        gap: 4px;
+    }
+
+    .settings-summary>span:not(.summary-divider) {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        font-size: 11px;
     }
 
     .summary-divider {
         width: 3px;
         height: 16px;
+        flex-shrink: 0;
     }
 
     #start-button {
